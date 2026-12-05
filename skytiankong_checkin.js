@@ -21,9 +21,9 @@ hostname = %APPEND% www.skytiankongsky.top
 
 [Script]
 
-获取天空社区Cookie = type=http-request, pattern=^https:\/\/www\.skytiankongsky\.top\/api\.php, requires-body=0, max-size=0, script-path=https://cdn.jsdelivr.net/gh/Youglas/anyouglas@COMMIT/skytiankong_checkin.js
+获取天空社区Cookie = type=http-request, pattern=^https:\/\/www\.skytiankongsky\.top\/api\.php, requires-body=0, max-size=0, script-path=https://cdn.jsdelivr.net/gh/Youglas/anyouglas@f44819e99aa16a4c9b12c8a16681017fcb377c97/skytiankong_checkin.js
 
-天空社区签到 = type=cron, cronexp=0 9 * * *, timeout=60, script-path=https://cdn.jsdelivr.net/gh/Youglas/anyouglas@COMMIT/skytiankong_checkin.js, script-update-interval=0
+天空社区签到 = type=cron, cronexp=0 9 * * *, timeout=60, script-path=https://cdn.jsdelivr.net/gh/Youglas/anyouglas@f44819e99aa16a4c9b12c8a16681017fcb377c97/skytiankong_checkin.js, script-update-interval=0
 
 
 ============ Quantumult X 配置 =============
@@ -35,12 +35,12 @@ hostname = %APPEND% www.skytiankongsky.top
 
 [rewrite_local]
 
-^https:\/\/www\.skytiankongsky\.top\/api\.php url script-request-header https://cdn.jsdelivr.net/gh/Youglas/anyouglas@COMMIT/skytiankong_checkin.js
+^https:\/\/www\.skytiankongsky\.top\/api\.php url script-request-header https://cdn.jsdelivr.net/gh/Youglas/anyouglas@f44819e99aa16a4c9b12c8a16681017fcb377c97/skytiankong_checkin.js
 
 
 [task_local]
 
-0 9 * * * https://cdn.jsdelivr.net/gh/Youglas/anyouglas@COMMIT/skytiankong_checkin.js, tag=天空社区签到, enabled=true
+0 9 * * * https://cdn.jsdelivr.net/gh/Youglas/anyouglas@f44819e99aa16a4c9b12c8a16681017fcb377c97/skytiankong_checkin.js, tag=天空社区签到, enabled=true
 
 
 ================ Loon 配置 ================
@@ -49,9 +49,9 @@ hostname = %APPEND% www.skytiankongsky.top
 
 hostname = www.skytiankongsky.top
 
-cron "0 9 * * *" script-path=https://cdn.jsdelivr.net/gh/Youglas/anyouglas@COMMIT/skytiankong_checkin.js, tag=天空社区签到
+cron "0 9 * * *" script-path=https://cdn.jsdelivr.net/gh/Youglas/anyouglas@f44819e99aa16a4c9b12c8a16681017fcb377c97/skytiankong_checkin.js, tag=天空社区签到
 
-http-request ^https:\/\/www\.skytiankongsky\.top\/api\.php script-path=https://cdn.jsdelivr.net/gh/Youglas/anyouglas@COMMIT/skytiankong_checkin.js, requires-body=false, timeout=10, enabled=true, tag=获取天空社区Cookie
+http-request ^https:\/\/www\.skytiankongsky\.top\/api\.php script-path=https://cdn.jsdelivr.net/gh/Youglas/anyouglas@f44819e99aa16a4c9b12c8a16681017fcb377c97/skytiankong_checkin.js, requires-body=false, timeout=10, enabled=true, tag=获取天空社区Cookie
 
 */
 
