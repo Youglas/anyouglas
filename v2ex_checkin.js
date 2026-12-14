@@ -1,6 +1,6 @@
 /****************************** 
 脚本功能：V2EX 每日签到
-Version  : v1.2.3-fix
+Version  : v1.2.4-fix
 更新时间：2026-05-31
 作者：Curtinp118
 Platform : Quantumult X / Loon / Surge
@@ -99,7 +99,7 @@ var Logger = {
 
 // ========== 工具函数 ==========
 var SCRIPT_NAME = "V2EX";
-var SCRIPT_VERSION = "v1.2.3-fix";
+var SCRIPT_VERSION = "v1.2.4-fix";
 var COOKIE_KEY = "V2EX_Cookie";
 var HOST = "www.v2ex.com";
 var isGetHeader = typeof $request !== "undefined";
@@ -109,7 +109,7 @@ var COMMON_HEADERS = {
   "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
   "cache-control": "max-age=0",
   "pragma": "no-cache",
-  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+  "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
   "Referer": "https://www.v2ex.com/"
 };
 
@@ -296,7 +296,7 @@ if (isGetHeader) {
   } else {
     var saved = saveCookie(cookie);
     Logger.status("✅", saved ? "Cookie 已更新" : "Cookie 未变化");
-    if (saved) notifyFn("V2EX", "Cookie 已更新", "后续将用于自动签到");
+    notifyFn("V2EX", saved ? "Cookie 已更新" : "Cookie 已抓取（未变化）", "后续将用于自动签到");
   }
   $done({});
 } else {
