@@ -1,6 +1,6 @@
 /****************************** 
 脚本功能：V2EX 每日签到
-Version  : v1.2.2-fix
+Version  : v1.2.3-fix
 更新时间：2026-05-31
 作者：Curtinp118
 Platform : Quantumult X / Loon / Surge
@@ -99,7 +99,7 @@ var Logger = {
 
 // ========== 工具函数 ==========
 var SCRIPT_NAME = "V2EX";
-var SCRIPT_VERSION = "v1.2.2-fix";
+var SCRIPT_VERSION = "v1.2.3-fix";
 var COOKIE_KEY = "V2EX_Cookie";
 var HOST = "www.v2ex.com";
 var isGetHeader = typeof $request !== "undefined";
@@ -185,7 +185,10 @@ function formatBalance(html) {
 function getOnce(headers) {
   return fetchUrl("https://www.v2ex.com/mission/daily", headers).then(function (html) {
     if (!html) return { once: "", logged_in: false, already: false, days: "?" };
-    if (html.includes("你要查看的页面需要先登录") || html.includes("需要先登录")) {
+    var titleMatch = html.match(/<title>([^<]*)<\/title>/);
+    Logger.field("Page title", titleMatch ? titleMatch[1].trim() : "(none)");
+    Logger.field("Logged in", html.includes("/signout") ? "yes" : "no");
+    if (html.includes("你要查看的页面需要先登录") || html.includes("需要先登录") || !html.includes("/signout")) {
       return { once: "", logged_in: false, already: false, days: "?" };
     }
     var daysMatch = html.match(/已连续登录\s*(\d+)\s*天/) || html.match(/连续登录\s*(\d+)\s*天/);
