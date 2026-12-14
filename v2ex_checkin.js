@@ -1,6 +1,6 @@
 /****************************** 
 脚本功能：V2EX 每日签到
-Version  : v1.2.1-fix
+Version  : v1.2.2-fix
 更新时间：2026-05-31
 作者：Curtinp118
 Platform : Quantumult X / Loon / Surge
@@ -99,14 +99,14 @@ var Logger = {
 
 // ========== 工具函数 ==========
 var SCRIPT_NAME = "V2EX";
-var SCRIPT_VERSION = "v1.2.1-fix";
+var SCRIPT_VERSION = "v1.2.2-fix";
 var COOKIE_KEY = "V2EX_Cookie";
 var HOST = "www.v2ex.com";
 var isGetHeader = typeof $request !== "undefined";
 
 var COMMON_HEADERS = {
   "Accept": "*/*",
-  "Accept-Language": "en,zh-CN;q=0.9,zh;q=0.8",
+  "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
   "cache-control": "max-age=0",
   "pragma": "no-cache",
   "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
@@ -193,7 +193,10 @@ function getOnce(headers) {
     if (html.includes("每日登录奖励已领取")) {
       return { once: "", logged_in: true, already: true, days: days };
     }
-    var onceMatch = html.match(/\/mission\/daily\/redeem\?once=(\d+)/) || html.match(/once=(\d+)/);
+    var onceMatch = html.match(/\/mission\/daily\/redeem\?once=(\d+)/);
+    if (!onceMatch && html.includes("/signout")) {
+      return { once: "", logged_in: true, already: true, days: days };
+    }
     return { once: onceMatch ? onceMatch[1] : "", logged_in: true, already: false, days: days };
   });
 }
