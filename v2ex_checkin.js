@@ -112,14 +112,21 @@ function GetCookie() {
       return;
     }
     let arr = cookie ? cookie.split('@') : [];
-    if (arr.includes(ck)) {
-      console.log(`🔄 Cookie 未变化`);
-      $.messages.push(`🔄 Cookie 已抓取（未变化）`);
+    // 按 A2 会话值判重：同一个账号每次请求 Cookie 字符串可能略有不同
+    let a2 = (ck.match(/A2=([^;]+)/) || [])[1] || '';
+    let idx = arr.findIndex((c) => ((c.match(/A2=([^;]+)/) || [])[1] || '') === a2);
+    if (idx !== -1) {
+      arr[idx] = ck;
+      cookie = arr.join('@');
+      $.setdata(cookie, v2ex_cookie_key);
+      console.log(`🔄 账号[${idx + 1}] Cookie 已更新`);
+      $.messages.push(`🔄 账号[${idx + 1}] Cookie 已更新`);
     } else {
-      cookie = arr.length ? cookie + `@${ck}` : ck;
+      arr.push(ck);
+      cookie = arr.join('@');
       $.setdata(cookie, v2ex_cookie_key);
       console.log(`Cookie: ${hideSensitiveData(ck, 6, 6)} \n`);
-      $.messages.push(`🎉 Cookie 写入成功（共 ${cookie.split('@').length} 个账号）`);
+      $.messages.push(`🎉 Cookie 写入成功（共 ${arr.length} 个账号）`);
     }
   }
 }
