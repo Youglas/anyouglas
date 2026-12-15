@@ -51,7 +51,7 @@ async function signin() {
     } else if (obj.code == 1001) {
         return `📌${obj.msg || '今日已签到，无需重复'}`;
     } else {
-        throw new Error(`签到失败：${obj.msg || '请检查日志'}`);
+        $.log('响应: '+body.slice(0,500)); throw new Error(`签到失败 code=${obj.code} ${obj.msg||''}`);
     }
 }
 
@@ -80,7 +80,7 @@ async function getCookie() {
 })()
     .catch((e) => { $.logErr(e), $.msg($.name, `⛔️ script run error!`, e.message || e) })
     .finally(async () => {
-        $.done({ ok: 1 });
+        $.done({});
     });
 
 //From chavyleung's Env.js
