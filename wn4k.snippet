@@ -2,10 +2,10 @@
 #!desc=蜗牛4K每日签到，首次打开签到页手动签到一次抓Cookie
 
 [rewrite_local]
-^https?://www\.wn4k\.com/user/ url script-request-header https://cdn.jsdelivr.net/gh/Youglas/anyouglas@07ec741f6dc7594725bffd7ae17676cf92c0fa19/wn4k_checkin.js
+^https?://(www\.)?wn4k\.com/user/ url script-request-header https://cdn.jsdelivr.net/gh/Youglas/anyouglas@07ec741f6dc7594725bffd7ae17676cf92c0fa19/wn4k_checkin.js
 
 [task_local]
 0 9 * * * https://cdn.jsdelivr.net/gh/Youglas/anyouglas@07ec741f6dc7594725bffd7ae17676cf92c0fa19/wn4k_checkin.js, tag=wn4k, enabled=true
 
 [mitm]
-hostname = www.wn4k.com
+hostname = www.wn4k.com, wn4k.com, *.wn4k.com
