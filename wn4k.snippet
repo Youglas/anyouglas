@@ -1,12 +1,11 @@
-# 蜗牛4K签到 - 资源解析器一键导入
-# 用法：QX 设置 -> 重写 -> 引用 -> 添加本文件链接，开启资源解析器；再到任务里确认定时任务已启用
-# 首次使用：浏览器打开 https://www.wn4k.com/user/checkin.html 登录手动签到一次抓 Cookie
+#!name=蜗牛4K签到
+#!desc=蜗牛4K每日签到，首次打开签到页手动签到一次抓Cookie
 
 [rewrite_local]
-^https?://www\.wn4k\.com/user/checkin\.html url script-request-header https://cdn.jsdelivr.net/gh/Youglas/anyouglas@e8c408eb48804a375d036bdfed41794d3cad7625/wn4k_checkin.js, tag=蜗牛4K获取Cookie
+^https://www\.wn4k\.com/user/checkin\.html url script-request-header https://cdn.jsdelivr.net/gh/Youglas/anyouglas@e8c408eb48804a375d036bdfed41794d3cad7625/wn4k_checkin.js
 
 [task_local]
-0 9 * * * https://cdn.jsdelivr.net/gh/Youglas/anyouglas@e8c408eb48804a375d036bdfed41794d3cad7625/wn4k_checkin.js, tag=🐌蜗牛4K签到, enabled=true
+0 9 * * * https://cdn.jsdelivr.net/gh/Youglas/anyouglas@e8c408eb48804a375d036bdfed41794d3cad7625/wn4k_checkin.js, tag=wn4k, enabled=true
 
 [mitm]
 hostname = www.wn4k.com
