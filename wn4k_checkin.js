@@ -1,27 +1,25 @@
 /*
-------------------------------------------
-@Author: Tuesday
-@Date: 2026.10.15
-@Description: 蜗牛4K(www.wn4k.com)自动签到
-------------------------------------------
-接口：POST https://www.wn4k.com/user/checkin.html（无参数，Cookie 鉴权）
-成功返回 {"code":1,...}，重复签到返回 {"code":1001,...}
+脚本名称：蜗牛4K签到
+活动入口：www.wn4k.com-用户中心-每日签到
+签到规则：每天签到得积分，重复签到返回已签到
+使用说明：添加重写规则并打开签到页手动签到一次即可获取 Cookie
+更新时间：2026-12-16
 
-【使用方法】
-1. 添加重写规则（抓取登录 Cookie）：
-
-[Script]
-^https?://www\.wn4k\.com/user/checkin\.html url script-request-header <脚本路径>, tag=蜗牛4K获取Cookie
-
+================ Quantumult X 配置 =============
 [MITM]
 hostname = www.wn4k.com
 
-2. 用浏览器打开 https://www.wn4k.com/user/checkin.html，
-   登录后手动点一次签到，脚本自动保存 Cookie 并通知
-3. 添加定时任务（每天 9 点执行）：
-   0 9 * * * <脚本路径>, tag=蜗牛4K签到, enabled=true
-4. 之后每天自动签到；若提示 Cookie 失效，重复第 2 步
+[rewrite_local]
+^https?://www\.wn4k\.com/user/checkin\.html url script-request-header https://cdn.jsdelivr.net/gh/Youglas/anyouglas@master/wn4k_checkin.js, tag=蜗牛4K获取Cookie
+
+[task_local]
+0 9 * * * https://cdn.jsdelivr.net/gh/Youglas/anyouglas@master/wn4k_checkin.js, tag=🐌蜗牛4K签到, enabled=true
+
+================ 一键导入 snippet ================
+https://cdn.jsdelivr.net/gh/Youglas/anyouglas@master/wn4k.snippet
+
 */
+
 const $ = new Env("🐌蜗牛4K签到");
 const ckName = "wn4k_cookie";
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 27_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';
